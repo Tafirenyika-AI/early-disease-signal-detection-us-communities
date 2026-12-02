@@ -28,6 +28,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/capstone/us_county_overdose_mortality_1999_2024.csv
-          git diff --cached --quiet && exit 0
-          git commit -m "Build combined US county overdose mortality dataset 1999-2024"
-          git push origin HEAD:capstone-overdose-data-1999-2024
+          if ! git diff --cached --quiet; then
+            git commit -m "Build combined US county overdose mortality dataset 1999-2024"
+            git push origin HEAD:capstone-overdose-data-1999-2024
+          fi
+
+      - name: Upload combined dataset artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: capstone-overdose-dataset
+          path: data/capstone/us_county_overdose_mortality_1999_2024.csv
+          if-no-files-found: error
