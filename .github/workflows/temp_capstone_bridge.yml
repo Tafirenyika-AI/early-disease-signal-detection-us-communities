@@ -1,0 +1,17 @@
+name: Temporary capstone package bridge
+on:
+  push:
+    branches: [main]
+    paths: [.capstone_bridge_trigger]
+jobs:
+  bridge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: capstone-overdose-data-1999-2024
+      - uses: actions/upload-artifact@v4
+        with:
+          name: capstone-bridge-test
+          path: data/capstone/us_county_overdose_mortality_1999_2024.csv
+          if-no-files-found: error
